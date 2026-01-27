@@ -1,49 +1,716 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Simplifying Fractions Practice</title>
-  <link rel="stylesheet" href="styles.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simplifying Fractions Practice</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 15px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .tips-container {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 30px;
+            border-left: 5px solid #3498db;
+        }
+
+        details {
+            margin-bottom: 15px;
+        }
+
+        summary {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2c3e50;
+            cursor: pointer;
+            padding: 10px;
+            background-color: #e3f2fd;
+            border-radius: 6px;
+            transition: background-color 0.3s;
+        }
+
+        summary:hover {
+            background-color: #bbdefb;
+        }
+
+        .tips-content {
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            margin-top: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .step {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #ddd;
+        }
+
+        .step-number {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        .example {
+            background-color: #f1f8e9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border: 1px solid #dcedc8;
+        }
+
+        .example-title {
+            font-weight: bold;
+            color: #689f38;
+            margin-bottom: 10px;
+        }
+
+        .fraction-example {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 15px 0;
+            font-size: 1.5rem;
+        }
+
+        .fraction-example span {
+            padding: 0 10px;
+        }
+
+        .fraction-example .numerator {
+            border-bottom: 2px solid #333;
+            padding-bottom: 5px;
+        }
+
+        .fraction-example .denominator {
+            padding-top: 5px;
+        }
+
+        .cross-out {
+            position: relative;
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        .cross-out::before {
+            content: "X";
+            position: absolute;
+            color: #e74c3c;
+            font-size: 2.5rem;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0.7;
+        }
+
+        .problem-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 10px;
+        }
+
+        .fraction-problem {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .fraction {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0 15px;
+        }
+
+        .numerator, .denominator {
+            padding: 5px 20px;
+        }
+
+        .numerator {
+            border-bottom: 3px solid #333;
+        }
+
+        .visual-area {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            margin: 20px 0;
+            width: 100%;
+        }
+
+        .visual-box {
+            margin: 0 20px;
+            text-align: center;
+        }
+
+        .visual-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .rectangle-container {
+            display: flex;
+            flex-direction: column;
+            border: 2px solid #333;
+            width: 250px;
+            height: 120px;
+        }
+
+        .rectangle-top, .rectangle-bottom {
+            display: flex;
+            height: 50%;
+        }
+
+        .rectangle-piece {
+            flex: 1;
+            border: 1px solid #ddd;
+            transition: background-color 0.3s;
+            cursor: pointer;
+        }
+
+        .rectangle-piece.filled {
+            background-color: #3498db;
+        }
+
+        .rectangle-piece.empty {
+            background-color: #f8f9fa;
+        }
+
+        .equals-sign {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin: 0 10px;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-check {
+            background-color: #2ecc71;
+            color: white;
+        }
+
+        .btn-check:hover {
+            background-color: #27ae60;
+        }
+
+        .btn-new {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .btn-new:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-show {
+            background-color: #9b59b6;
+            color: white;
+        }
+
+        .btn-show:hover {
+            background-color: #8e44ad;
+        }
+
+        .feedback {
+            text-align: center;
+            font-weight: bold;
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .correct {
+            background-color: #d5edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .incorrect {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .hint {
+            background-color: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            gap: 20px;
+        }
+
+        .step-indicator div {
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            background-color: #ecf0f1;
+            color: #7f8c8d;
+        }
+
+        .step-indicator div.active {
+            background-color: #3498db;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .visual-area {
+                flex-direction: column;
+            }
+            
+            .equals-sign {
+                margin: 20px 0;
+                transform: rotate(90deg);
+            }
+            
+            .controls {
+                flex-direction: column;
+            }
+            
+            .step-indicator {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
 </head>
 <body>
-  <div class="container">
-    <h1>Simplifying Fractions Practice</h1>
-
-    <div class="intro">
-      <p><strong>Simplifying fractions</strong> means writing a fraction in its simplest form.</p>
-      <p>We find a common factor that divides the top and bottom, then divide both by that same number.</p>
-      <p class="tip">Tip: For each problem, the left grid is the original fraction. On the right, click squares to shade the simplified fraction, then type it.</p>
+    <div class="container">
+        <h1>Simplifying Fractions Practice</h1>
+        <div class="subtitle">Simplify fractions by finding common factors and dividing both numerator and denominator</div>
+        
+        <div class="tips-container">
+            <details>
+                <summary>📚 Simplification Tips & Steps</summary>
+                <div class="tips-content">
+                    <div class="step">
+                        <div><span class="step-number">1</span> <strong>LOOK</strong> at both top (numerator) and bottom (denominator) with your eyes</div>
+                    </div>
+                    
+                    <div class="step">
+                        <div><span class="step-number">2</span> <strong>FIND</strong> a number that goes "into" both (common factor)</div>
+                        <div class="example">
+                            <div class="example-title">Tips for finding common factors:</div>
+                            <ul>
+                                <li>If both numbers are <strong>even</strong>, 2 will always divide both</li>
+                                <li>If both numbers end in <strong>5 or 0</strong>, 5 will always divide both</li>
+                                <li>If the sum of the digits of both numbers is divisible by 3, then 3 is a common factor</li>
+                                <li>If the last two digits of both numbers are divisible by 4, then 4 is a common factor</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div><span class="step-number">3</span> <strong>DIVIDE</strong> both numerator and denominator by that common factor</div>
+                        <div class="example">
+                            <div class="example-title">Example with even numbers: Simplify 6/10</div>
+                            <div class="fraction-example">
+                                <div class="fraction">
+                                    <div class="numerator">6</div>
+                                    <div class="denominator">10</div>
+                                </div>
+                                <span>→</span>
+                                <div class="fraction">
+                                    <div class="numerator">3 × 2</div>
+                                    <div class="denominator">5 × 2</div>
+                                </div>
+                                <span>→</span>
+                                <div class="cross-out">2</div>
+                                <span>→</span>
+                                <div class="fraction">
+                                    <div class="numerator">3</div>
+                                    <div class="denominator">5</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="example">
+                            <div class="example-title">Example with numbers ending in 5 or 0: Simplify 5/10</div>
+                            <div class="fraction-example">
+                                <div class="fraction">
+                                    <div class="numerator">5</div>
+                                    <div class="denominator">10</div>
+                                </div>
+                                <span>→</span>
+                                <div class="fraction">
+                                    <div class="numerator">1 × 5</div>
+                                    <div class="denominator">2 × 5</div>
+                                </div>
+                                <span>→</span>
+                                <div class="cross-out">5</div>
+                                <span>→</span>
+                                <div class="fraction">
+                                    <div class="numerator">1</div>
+                                    <div class="denominator">2</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </details>
+        </div>
+        
+        <div class="problem-container">
+            <div class="fraction-problem">
+                Simplify:
+                <div class="fraction">
+                    <div class="numerator" id="numerator">10</div>
+                    <div class="denominator" id="denominator">15</div>
+                </div>
+            </div>
+            
+            <div class="step-indicator">
+                <div class="active">Step 1: Look at the fraction</div>
+                <div>Step 2: Find common factor</div>
+                <div>Step 3: Divide by factor</div>
+            </div>
+            
+            <div class="visual-area">
+                <div class="visual-box">
+                    <div class="visual-title">Original Fraction</div>
+                    <div class="rectangle-container" id="original-rect">
+                        <!-- Original fraction visual will be generated here -->
+                    </div>
+                    <div class="fraction-label" id="original-label">10/15</div>
+                </div>
+                
+                <div class="equals-sign">=</div>
+                
+                <div class="visual-box">
+                    <div class="visual-title">Simplified Fraction (Click to fill)</div>
+                    <div class="rectangle-container" id="simplified-rect">
+                        <!-- Simplified fraction visual will be generated here -->
+                    </div>
+                    <div class="fraction-label" id="simplified-label">?/?</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="btn-check" id="check-btn">Check My Answer</button>
+            <button class="btn-new" id="new-btn">New Problem</button>
+            <button class="btn-show" id="show-btn">Show Answer</button>
+        </div>
+        
+        <div class="feedback" id="feedback">
+            Click on the squares in the right rectangle to represent the simplified fraction
+        </div>
     </div>
 
-    <div class="controls">
-      <div class="control-left">
-        <label for="count">Problems</label>
-        <select id="count">
-          <option>6</option>
-          <option selected>10</option>
-          <option>12</option>
-          <option>15</option>
-        </select>
+    <script>
+        // Current problem data
+        let currentProblem = {
+            numerator: 10,
+            denominator: 15,
+            simplifiedNumerator: 2,
+            simplifiedDenominator: 3,
+            gcd: 5
+        };
 
-        <label for="difficulty">Difficulty</label>
-        <select id="difficulty">
-          <option value="easy" selected>Easy</option>
-          <option value="medium">Medium</option>
-        </select>
-      </div>
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            generateProblem();
+            setupEventListeners();
+        });
 
-      <div class="control-right">
-        <button class="btn btn-new" id="btnNew">New Set</button>
-        <button class="btn btn-check" id="btnCheck">Check Answers</button>
-      </div>
-    </div>
+        // Generate a new random fraction to simplify
+        function generateProblem() {
+            // Generate a random fraction that can be simplified
+            // Start with a simple fraction (like 1/2, 2/3, etc.)
+            const simpleFractions = [
+                {n: 1, d: 2}, {n: 1, d: 3}, {n: 2, d: 3}, {n: 1, d: 4},
+                {n: 3, d: 4}, {n: 2, d: 5}, {n: 3, d: 5}, {n: 4, d: 5}
+            ];
+            
+            const simple = simpleFractions[Math.floor(Math.random() * simpleFractions.length)];
+            
+            // Multiply by a common factor (2-5)
+            const factor = Math.floor(Math.random() * 4) + 2;
+            
+            currentProblem.numerator = simple.n * factor;
+            currentProblem.denominator = simple.d * factor;
+            currentProblem.simplifiedNumerator = simple.n;
+            currentProblem.simplifiedDenominator = simple.d;
+            currentProblem.gcd = factor;
+            
+            // Update the display
+            updateDisplay();
+            
+            // Reset feedback
+            document.getElementById('feedback').className = 'feedback';
+            document.getElementById('feedback').innerHTML = 'Click on the squares in the right rectangle to represent the simplified fraction';
+        }
 
-    <div id="quiz"></div>
+        // Update the visual display
+        function updateDisplay() {
+            // Update fraction text
+            document.getElementById('numerator').textContent = currentProblem.numerator;
+            document.getElementById('denominator').textContent = currentProblem.denominator;
+            document.getElementById('original-label').textContent = 
+                `${currentProblem.numerator}/${currentProblem.denominator}`;
+            document.getElementById('simplified-label').textContent = `?/?`;
+            
+            // Create original fraction visual (left side)
+            const originalRect = document.getElementById('original-rect');
+            originalRect.innerHTML = '';
+            
+            // Create top and bottom sections
+            const topDiv = document.createElement('div');
+            topDiv.className = 'rectangle-top';
+            
+            const bottomDiv = document.createElement('div');
+            bottomDiv.className = 'rectangle-bottom';
+            
+            // Create pieces for numerator (filled)
+            for (let i = 0; i < currentProblem.denominator; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'rectangle-piece';
+                
+                if (i < currentProblem.numerator) {
+                    piece.classList.add('filled');
+                } else {
+                    piece.classList.add('empty');
+                }
+                
+                // Add to top or bottom based on whether we have enough space
+                if (i < Math.ceil(currentProblem.denominator / 2)) {
+                    topDiv.appendChild(piece);
+                } else {
+                    bottomDiv.appendChild(piece);
+                }
+            }
+            
+            originalRect.appendChild(topDiv);
+            originalRect.appendChild(bottomDiv);
+            
+            // Create simplified fraction visual (right side)
+            const simplifiedRect = document.getElementById('simplified-rect');
+            simplifiedRect.innerHTML = '';
+            
+            // Create top and bottom sections for simplified
+            const simplifiedTop = document.createElement('div');
+            simplifiedTop.className = 'rectangle-top';
+            
+            const simplifiedBottom = document.createElement('div');
+            simplifiedBottom.className = 'rectangle-bottom';
+            
+            // Create pieces for simplified denominator
+            for (let i = 0; i < currentProblem.simplifiedDenominator; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'rectangle-piece empty';
+                piece.dataset.index = i;
+                
+                // Add click event to toggle filled/empty
+                piece.addEventListener('click', function() {
+                    if (this.classList.contains('filled')) {
+                        this.classList.remove('filled');
+                        this.classList.add('empty');
+                    } else {
+                        this.classList.remove('empty');
+                        this.classList.add('filled');
+                    }
+                    
+                    // Update step indicator
+                    updateStepIndicator();
+                });
+                
+                // Add to top or bottom based on whether we have enough space
+                if (i < Math.ceil(currentProblem.simplifiedDenominator / 2)) {
+                    simplifiedTop.appendChild(piece);
+                } else {
+                    simplifiedBottom.appendChild(piece);
+                }
+            }
+            
+            simplifiedRect.appendChild(simplifiedTop);
+            simplifiedRect.appendChild(simplifiedBottom);
+            
+            // Update step indicator
+            updateStepIndicator();
+        }
 
-    <div class="feedback" id="globalFeedback"></div>
-  </div>
+        // Update the step indicator based on user progress
+        function updateStepIndicator() {
+            const stepIndicators = document.querySelectorAll('.step-indicator div');
+            const filledCount = document.querySelectorAll('#simplified-rect .filled').length;
+            
+            // Reset all indicators
+            stepIndicators.forEach(indicator => indicator.classList.remove('active'));
+            
+            // Step 1 is always active (looking at the problem)
+            stepIndicators[0].classList.add('active');
+            
+            // Step 2 is active if user has started interacting
+            if (filledCount > 0) {
+                stepIndicators[1].classList.add('active');
+            }
+            
+            // Step 3 is active if user has filled the correct number
+            if (filledCount === currentProblem.simplifiedNumerator) {
+                stepIndicators[2].classList.add('active');
+            }
+        }
 
-  <script src="app.js"></script>
+        // Check the user's answer
+        function checkAnswer() {
+            const filledPieces = document.querySelectorAll('#simplified-rect .filled');
+            const feedback = document.getElementById('feedback');
+            
+            // Count how many pieces are filled
+            const filledCount = filledPieces.length;
+            
+            // Check if answer is correct
+            if (filledCount === currentProblem.simplifiedNumerator) {
+                // Check if all filled pieces are in the correct positions (first n pieces)
+                let correctPositions = true;
+                for (let i = 0; i < currentProblem.simplifiedDenominator; i++) {
+                    const piece = document.querySelector(`#simplified-rect .rectangle-piece[data-index="${i}"]`);
+                    const shouldBeFilled = i < currentProblem.simplifiedNumerator;
+                    const isFilled = piece.classList.contains('filled');
+                    
+                    if (shouldBeFilled !== isFilled) {
+                        correctPositions = true; // We're not strict about order
+                        break;
+                    }
+                }
+                
+                if (correctPositions) {
+                    feedback.className = 'feedback correct';
+                    feedback.innerHTML = `🌟 Correct! ${currentProblem.numerator}/${currentProblem.denominator} simplifies to ${currentProblem.simplifiedNumerator}/${currentProblem.simplifiedDenominator}`;
+                    
+                    // Update the simplified label
+                    document.getElementById('simplified-label').textContent = 
+                        `${currentProblem.simplifiedNumerator}/${currentProblem.simplifiedDenominator}`;
+                } else {
+                    feedback.className = 'feedback incorrect';
+                    feedback.innerHTML = `Almost! You have the right number of filled squares, but try filling from left to right.`;
+                }
+            } else if (filledCount < currentProblem.simplifiedNumerator) {
+                feedback.className = 'feedback hint';
+                feedback.innerHTML = `Keep going! You need ${currentProblem.simplifiedNumerator} filled squares, but you only have ${filledCount}.`;
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.innerHTML = `Too many! You have ${filledCount} filled squares, but you only need ${currentProblem.simplifiedNumerator}.`;
+            }
+        }
+
+        // Show the correct answer
+        function showAnswer() {
+            const simplifiedRect = document.getElementById('simplified-rect');
+            const pieces = simplifiedRect.querySelectorAll('.rectangle-piece');
+            
+            // Fill the correct number of pieces
+            pieces.forEach((piece, index) => {
+                if (index < currentProblem.simplifiedNumerator) {
+                    piece.classList.remove('empty');
+                    piece.classList.add('filled');
+                } else {
+                    piece.classList.remove('filled');
+                    piece.classList.add('empty');
+                }
+            });
+            
+            // Update the simplified label
+            document.getElementById('simplified-label').textContent = 
+                `${currentProblem.simplifiedNumerator}/${currentProblem.simplifiedDenominator}`;
+            
+            // Update step indicator
+            updateStepIndicator();
+            
+            // Show feedback
+            const feedback = document.getElementById('feedback');
+            feedback.className = 'feedback hint';
+            feedback.innerHTML = `The answer is ${currentProblem.simplifiedNumerator}/${currentProblem.simplifiedDenominator}. 
+            <br>Both numerator and denominator were divided by ${currentProblem.gcd}.`;
+        }
+
+        // Set up event listeners for buttons
+        function setupEventListeners() {
+            document.getElementById('check-btn').addEventListener('click', checkAnswer);
+            document.getElementById('new-btn').addEventListener('click', generateProblem);
+            document.getElementById('show-btn').addEventListener('click', showAnswer);
+        }
+    </script>
 </body>
 </html>
