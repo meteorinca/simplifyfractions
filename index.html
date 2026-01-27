@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simplifying Fractions Practice</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Simplifying Fractions Practice</h1>
+
+    <div class="guide">
+      <img src="images/simplifying-fractions.png" alt="Simplifying Fractions Guide" />
+    </div>
+
+    <div class="controls">
+      <div class="control-left">
+        <label for="count">Number of problems</label>
+        <select id="count">
+          <option>6</option>
+          <option selected>10</option>
+          <option>12</option>
+          <option>15</option>
+        </select>
+
+        <label for="difficulty">Difficulty</label>
+        <select id="difficulty">
+          <option value="easy" selected>Easy</option>
+          <option value="medium">Medium</option>
+        </select>
+      </div>
+
+      <div class="control-right">
+        <button class="btn btn-new" id="btnNew">New Set</button>
+        <button class="btn btn-check" id="btnCheck">Check Answers</button>
+      </div>
+    </div>
+
+    <div id="quiz"></div>
+
+    <div class="feedback" id="globalFeedback"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
