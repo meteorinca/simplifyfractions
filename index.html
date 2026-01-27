@@ -1,49 +1,195 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Simplifying Fractions Practice</title>
-  <link rel="stylesheet" href="styles.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simplifying Fractions Lab</title>
+    <style>
+        :root {
+            --primary: #3498db;
+            --success: #2ecc71;
+            --error: #e74c3c;
+            --dark: #2c3e50;
+        }
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f4f8; display: flex; justify-content: center; padding: 20px; color: var(--dark); }
+        .container { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); max-width: 700px; width: 100%; }
+        
+        /* Tips Menu Styling */
+        details { background: #f9f9f9; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 25px; padding: 10px; }
+        summary { font-weight: bold; cursor: pointer; color: var(--primary); outline: none; }
+        .tip-content { padding: 15px; line-height: 1.6; }
+        .example-box { border-left: 4px solid var(--primary); background: #fff; padding: 15px; margin-top: 10px; }
+        
+        /* Red Cross Animation Effect */
+        .cross-out { position: relative; display: inline-block; color: #888; }
+        .cross-out::after {
+            content: ""; position: absolute; left: 0; top: 50%; width: 100%; height: 2px;
+            background: red; transform: rotate(-15deg);
+        }
+
+        /* Fraction & Visuals */
+        .work-area { display: flex; flex-direction: column; align-items: center; gap: 30px; margin-top: 20px; }
+        .comparison-container { display: flex; align-items: center; gap: 20px; }
+        
+        .fraction-display { font-size: 2em; text-align: center; font-weight: bold; }
+        .fraction-line { border-top: 3px solid var(--dark); width: 40px; margin: 4px auto; }
+
+        .rect-grid { display: grid; border: 3px solid #333; background: #eee; width: 200px; height: 100px; }
+        .cell { border: 1px solid #ccc; background: white; transition: 0.2s; }
+        .cell.filled { background: var(--primary); }
+        .interactive-cell { cursor: pointer; }
+        .interactive-cell.active { background: var(--success); }
+
+        .controls { display: flex; gap: 10px; margin-top: 20px; }
+        input[type="number"] { width: 50px; padding: 10px; font-size: 1.2em; border: 2px solid #ddd; border-radius: 5px; text-align: center; }
+        button { padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        .btn-check { background: var(--success); color: white; }
+        .btn-next { background: var(--primary); color: white; }
+        #feedback { font-weight: bold; margin-top: 15px; height: 24px; }
+    </style>
 </head>
 <body>
-  <div class="container">
-    <h1>Simplifying Fractions Practice</h1>
 
-    <div class="intro">
-      <p><strong>Simplifying fractions</strong> means writing a fraction in its simplest form.</p>
-      <p>We find a common factor that divides the top and bottom, then divide both by that same number.</p>
-      <p class="tip">Tip: For each problem, the left grid is the original fraction. On the right, click squares to shade the simplified fraction, then type it.</p>
+<div class="container">
+    <h1>Simplify the Fraction</h1>
+
+    <details>
+        <summary>💡 Need a hint? Open Tips</summary>
+        <div class="tip-content">
+            <p><strong>1st STEP:</strong> LOOK at both top and bottom with your eyes.</p>
+            <p><strong>2nd STEP:</strong> Is there a number that goes "into" both? (Common Factor)</p>
+            <p><strong>3rd STEP:</strong> DO the division by that common factor.</p>
+            
+            <div class="example-box">
+                <strong>Example: 5/10</strong><br>
+                Step 1 & 2: We see 5 goes into both!<br>
+                Step 3: $\frac{1 \times 5}{2 \times 5}$ <br>
+                <span style="font-size:1.4em">
+                    <span class="cross-out" style="color:red">5</span> / <span class="cross-out" style="color:red">10</span> 
+                    &rarr; <span style="color:green">1 / 2</span>
+                </span>
+                <p><em>Pro Tips:</em><br>
+                • If both are <strong>even</strong>, they divide by 2.<br>
+                • If they end in <strong>5 or 0</strong>, they divide by 5.<br>
+                • If the digits add up to a multiple of 3, they divide by 3!</p>
+            </div>
+        </div>
+    </details>
+
+    <div class="work-area">
+        <div class="comparison-container">
+            <div class="fraction-item">
+                <div class="fraction-display">
+                    <div id="q-num">?</div>
+                    <div class="fraction-line"></div>
+                    <div id="q-den">?</div>
+                </div>
+                <div id="q-visual" class="rect-grid"></div>
+            </div>
+
+            <div style="font-size: 3em;">=</div>
+
+            <div class="fraction-item">
+                <div class="fraction-display">
+                    <input type="number" id="ans-num" placeholder="?">
+                    <div class="fraction-line"></div>
+                    <input type="number" id="ans-den" placeholder="?">
+                </div>
+                <div id="ans-visual" class="rect-grid"></div>
+            </div>
+        </div>
+
+        <div id="feedback"></div>
+        
+        <div class="controls">
+            <button class="btn-check" onclick="checkAnswer()">Check Answer</button>
+            <button class="btn-next" onclick="generateProblem()">New Problem</button>
+        </div>
     </div>
+</div>
 
-    <div class="controls">
-      <div class="control-left">
-        <label for="count">Problems</label>
-        <select id="count">
-          <option>6</option>
-          <option selected>10</option>
-          <option>12</option>
-          <option>15</option>
-        </select>
+<script>
+    let currentQ = { num: 0, den: 0, sNum: 0, sDen: 0 };
 
-        <label for="difficulty">Difficulty</label>
-        <select id="difficulty">
-          <option value="easy" selected>Easy</option>
-          <option value="medium">Medium</option>
-        </select>
-      </div>
+    function gcd(a, b) {
+        return b ? gcd(b, a % b) : a;
+    }
 
-      <div class="control-right">
-        <button class="btn btn-new" id="btnNew">New Set</button>
-        <button class="btn btn-check" id="btnCheck">Check Answers</button>
-      </div>
-    </div>
+    function generateProblem() {
+        // Reset UI
+        document.getElementById('feedback').innerText = "";
+        document.getElementById('ans-num').value = "";
+        document.getElementById('ans-den').value = "";
+        document.getElementById('ans-num').style.borderColor = "#ddd";
+        document.getElementById('ans-den').style.borderColor = "#ddd";
 
-    <div id="quiz"></div>
+        // Generate a simple fraction first (the answer)
+        let sDen = Math.floor(Math.random() * 5) + 2; // Denominator 2-6
+        let sNum = Math.floor(Math.random() * (sDen - 1)) + 1;
+        
+        // Ensure it's already simplified
+        const common = gcd(sNum, sDen);
+        sNum /= common;
+        sDen /= common;
 
-    <div class="feedback" id="globalFeedback"></div>
-  </div>
+        // Multiply by a factor to get the question
+        const factor = Math.floor(Math.random() * 3) + 2; // Factor 2-4
+        currentQ.num = sNum * factor;
+        currentQ.den = sDen * factor;
+        currentQ.sNum = sNum;
+        currentQ.sDen = sDen;
 
-  <script src="app.js"></script>
+        document.getElementById('q-num').innerText = currentQ.num;
+        document.getElementById('q-den').innerText = currentQ.den;
+
+        renderGrid('q-visual', currentQ.den, currentQ.num, false);
+        renderGrid('ans-visual', currentQ.sDen, 0, true);
+    }
+
+    function renderGrid(containerId, total, filled, interactive) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = '';
+        // Layout: we try to make it a row for simplicity, or 2 rows if even
+        container.style.gridTemplateColumns = `repeat(${total}, 1fr)`;
+        
+        for (let i = 0; i < total; i++) {
+            const cell = document.createElement('div');
+            cell.className = 'cell';
+            if (i < filled) cell.classList.add('filled');
+            if (interactive) {
+                cell.classList.add('interactive-cell');
+                cell.onclick = () => cell.classList.toggle('active');
+            }
+            container.appendChild(cell);
+        }
+    }
+
+    function checkAnswer() {
+        const userNum = parseInt(document.getElementById('ans-num').value);
+        const userDen = parseInt(document.getElementById('ans-den').value);
+        const activeSlices = document.querySelectorAll('#ans-visual .active').length;
+        const feedback = document.getElementById('feedback');
+
+        const isMathCorrect = (userNum === currentQ.sNum && userDen === currentQ.sDen);
+        const isVisualCorrect = (activeSlices === currentQ.sNum);
+
+        if (isMathCorrect && isVisualCorrect) {
+            feedback.innerText = "✨ Perfect! You simplified it!";
+            feedback.style.color = "var(--success)";
+            document.getElementById('ans-num').style.borderColor = "var(--success)";
+            document.getElementById('ans-den').style.borderColor = "var(--success)";
+        } else if (!isMathCorrect) {
+            feedback.innerText = "Numbers aren't quite right. Try dividing again!";
+            feedback.style.color = "var(--error)";
+        } else {
+            feedback.innerText = "Numbers are right, but match the colors to the left!";
+            feedback.style.color = "var(--error)";
+        }
+    }
+
+    // Start first problem
+    generateProblem();
+</script>
+
 </body>
 </html>
